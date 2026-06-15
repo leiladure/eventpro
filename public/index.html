@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventPro - Gestión de Eventos</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <div id="login-screen" class="screen active">
+        <div class="card login-card">
+            <div class="text-center">
+                <div class="icon-circle"><i class="ti ti-calendar-event"></i></div>
+                <h2>EventPro</h2>
+                <p>Panel de administración</p>
+            </div>
+            <div class="form-group">
+                <label>Usuario</label>
+                <input type="email" id="login-user" value="admin@eventpro.com" required>
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" id="login-pass" value="123456" required>
+            </div>
+            <div id="login-error" class="error-msg">Credenciales incorrectas.</div>
+            <button id="btn-login" class="btn-primary">Iniciar sesión</button>
+        </div>
+    </div>
+
+    <div id="app-screen" class="screen">
+        <div class="app-shell">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h3>EventPro</h3>
+                    <p>Admin</p>
+                </div>
+                <div class="nav-item active" data-target="dashboard"><i class="ti ti-home"></i> Dashboard</div>
+                <div class="nav-item" data-target="nuevo"><i class="ti ti-plus"></i> Nuevo evento</div>
+                <div class="nav-item" data-target="eventos"><i class="ti ti-list"></i> Mis eventos</div>
+                
+                <div class="sidebar-footer">
+                    <div class="nav-item text-danger" id="btn-logout"><i class="ti ti-logout"></i> Cerrar sesión</div>
+                </div>
+            </aside>
+
+            <main class="main-area">
+                <header class="topbar">
+                    <h2 id="page-title" class="topbar-title">Dashboard</h2>
+                    <div class="user-profile">JG</div>
+                </header>
+
+                <div class="content-scroll">
+                    <div id="page-dashboard" class="page-content active">
+                        <div class="grid4">
+                            <div class="metric"><div class="metric-label">Eventos este mes</div><div class="metric-value">8</div></div>
+                            <div class="metric"><div class="metric-label">Ingresos estimados</div><div class="metric-value">$124k</div></div>
+                        </div>
+                        <div class="card mt-2">
+                            <h3 class="section-title">Próximos eventos</h3>
+                            <div id="lista-eventos-dashboard">
+                                <p class="text-muted">Cargando eventos...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="page-nuevo" class="page-content">
+                        <div class="card">
+                            <h3 class="section-title">Crear Nuevo Evento</h3>
+                            <form id="form-evento">
+                                <div class="grid2">
+                                    <div class="form-group">
+                                        <label>Nombre del Cliente</label>
+                                        <input type="text" id="ev-cliente" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Nombre del Evento</label>
+                                        <input type="text" id="ev-nombre" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-primary mt-2">Guardar en Base de Datos</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div id="page-eventos" class="page-content">
+                        <div class="card">
+                            <h3 class="section-title">Todos los eventos</h3>
+                            <p>tabla bd .</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+</body>
+</html>
