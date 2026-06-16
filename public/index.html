@@ -1,100 +1,554 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EventPro - Gestión de Eventos</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-    <link rel="stylesheet" href="style.css">
-    <script src="app.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventPro — Gestión de Eventos Corporativos</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
 </head>
 <body>
 
-    <div id="login-screen" class="screen active">
-        <div class="card login-card">
-            <div class="text-center">
-                <div class="icon-circle"><i class="ti ti-calendar-event"></i></div>
-                <h2>EventPro</h2>
-                <p>Panel de administración</p>
-            </div>
-            <div class="form-group">
-                <label>Usuario</label>
-                <input type="email" id="login-user" value="admin@eventpro.com" required>
-            </div>
-            <div class="form-group">
-                <label>Contraseña</label>
-                <input type="password" id="login-pass" value="123456" required>
-            </div>
-            <div id="login-error" class="error-msg">Credenciales incorrectas.</div>
-            <button id="btn-login" class="btn-primary">Iniciar sesión</button>
-        </div>
+<!-- ============================================================ -->
+<!--  LOGIN PAGE                                                   -->
+<!-- ============================================================ -->
+<div id="page-login" class="page active">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon"><i class="ti ti-sparkles"></i></div>
+      <span>EventPro</span>
+    </div>
+    <h1>Bienvenido de vuelta</h1>
+    <p class="subtitle">Ingrese sus credenciales para acceder al panel</p>
+
+    <div id="login-error" class="alert alert-warning hidden">
+      <i class="ti ti-alert-circle"></i>
+      <span id="login-error-msg">Credenciales incorrectas.</span>
     </div>
 
-    <div id="app-screen" class="screen">
-        <div class="app-shell">
-            <aside class="sidebar">
-                <div class="sidebar-header">
-                    <h3>EventPro</h3>
-                    <p>Admin</p>
-                </div>
-                <div class="nav-item active" data-target="dashboard"><i class="ti ti-home"></i> Dashboard</div>
-                <div class="nav-item" data-target="nuevo"><i class="ti ti-plus"></i> Nuevo evento</div>
-                <div class="nav-item" data-target="eventos"><i class="ti ti-list"></i> Mis eventos</div>
-                
-                <div class="sidebar-footer">
-                    <div class="nav-item text-danger" id="btn-logout"><i class="ti ti-logout"></i> Cerrar sesión</div>
-                </div>
-            </aside>
-
-            <main class="main-area">
-                <header class="topbar">
-                    <h2 id="page-title" class="topbar-title">Dashboard</h2>
-                    <div class="user-profile">JG</div>
-                </header>
-
-                <div class="content-scroll">
-                    <div id="page-dashboard" class="page-content active">
-                        <div class="grid4">
-                            <div class="metric"><div class="metric-label">Eventos este mes</div><div class="metric-value">8</div></div>
-                            <div class="metric"><div class="metric-label">Ingresos estimados</div><div class="metric-value">$124k</div></div>
-                        </div>
-                        <div class="card mt-2">
-                            <h3 class="section-title">Próximos eventos</h3>
-                            <div id="lista-eventos-dashboard">
-                                <p class="text-muted">Cargando eventos...</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="page-nuevo" class="page-content">
-                        <div class="card">
-                            <h3 class="section-title">Crear Nuevo Evento</h3>
-                            <form id="form-evento">
-                                <div class="grid2">
-                                    <div class="form-group">
-                                        <label>Nombre del Cliente</label>
-                                        <input type="text" id="ev-cliente" required>
-                                    </div>
-                                    <div class="form-group">
-                                        <label>Nombre del Evento</label>
-                                        <input type="text" id="ev-nombre" required>
-                                    </div>
-                                </div>
-                                <button type="submit" class="btn-primary mt-2">Guardar en Base de Datos</button>
-                            </form>
-                        </div>
-                    </div>
-
-                    <div id="page-eventos" class="page-content">
-                        <div class="card">
-                            <h3 class="section-title">Todos los eventos</h3>
-                            <p>tabla bd .</p>
-                        </div>
-                    </div>
-                </div>
-            </main>
-        </div>
+    <div class="form-group">
+      <label for="login-user">Usuario</label>
+      <input id="login-user" type="text" class="form-control" placeholder="admin" value="admin" />
+    </div>
+    <div class="form-group">
+      <label for="login-pass">Contraseña</label>
+      <input id="login-pass" type="password" class="form-control" placeholder="••••••••" value="admin123" />
     </div>
 
+    <button class="btn btn-primary btn-lg btn-full" id="btn-login" onclick="handleLogin()" style="margin-top:8px">
+      <i class="ti ti-login"></i> Ingresar
+    </button>
+
+    <p style="text-align:center; margin-top:20px; font-size:12px; color:var(--color-text-muted)">
+      Demo: usuario <strong>admin</strong> · contraseña <strong>admin123</strong>
+    </p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  APP LAYOUT (all modules inside)                              -->
+<!-- ============================================================ -->
+<div id="app-layout" class="page">
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon"><i class="ti ti-sparkles"></i></div>
+        <span>EventPro</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Principal</div>
+        <button class="nav-item active" data-page="dashboard">
+          <i class="ti ti-layout-dashboard nav-icon"></i> Dashboard
+        </button>
+        <button class="nav-item" data-page="calendar">
+          <i class="ti ti-calendar nav-icon"></i> Calendario
+        </button>
+
+        <div class="nav-section-label">Gestión</div>
+        <button class="nav-item" data-page="clients">
+          <i class="ti ti-users nav-icon"></i> Clientes
+        </button>
+        <button class="nav-item" data-page="events">
+          <i class="ti ti-confetti nav-icon"></i> Eventos
+        </button>
+        <button class="nav-item" data-page="providers">
+          <i class="ti ti-building-store nav-icon"></i> Proveedores
+        </button>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="user-avatar">AD</div>
+        <div>
+          <div class="user-name">Administrador</div>
+          <div class="user-role">Dueño · EventPro</div>
+        </div>
+        <button class="btn-ghost btn btn-icon" onclick="handleLogout()" title="Cerrar sesión" style="margin-left:auto">
+          <i class="ti ti-logout" style="font-size:16px"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- TOP BAR -->
+      <div class="topbar">
+        <div>
+          <div class="topbar-title" id="topbar-title">Dashboard</div>
+          <div class="topbar-sub" id="topbar-sub">Resumen de tu empresa hoy</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary btn-sm" onclick="showModal('modal-new-client')">
+            <i class="ti ti-user-plus"></i> Nuevo Cliente
+          </button>
+          <button class="btn btn-primary btn-sm" onclick="showModal('modal-new-event')">
+            <i class="ti ti-plus"></i> Crear Evento
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================== DASHBOARD ===================== -->
+      <div id="module-dashboard" class="content-area">
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon orange"><i class="ti ti-confetti"></i></div>
+            <div>
+              <div class="stat-value" id="stat-total-events">—</div>
+              <div class="stat-label">Eventos Totales</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="ti ti-users"></i></div>
+            <div>
+              <div class="stat-value" id="stat-total-clients">—</div>
+              <div class="stat-label">Clientes</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="ti ti-clock"></i></div>
+            <div>
+              <div class="stat-value" id="stat-pending">—</div>
+              <div class="stat-label">Eventos Pendientes</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red"><i class="ti ti-building-store"></i></div>
+            <div>
+              <div class="stat-value" id="stat-providers">—</div>
+              <div class="stat-label">Proveedores</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-65-35">
+          <!-- Últimos eventos -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Últimos Eventos</div>
+                <div class="card-subtitle">Actividad reciente</div>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="navigateTo('events')">Ver todos</button>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Evento</th>
+                    <th>Cliente</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th>Presupuesto</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-events-tbody">
+                  <tr><td colspan="5"><div class="empty-state"><p>Cargando...</p></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Próximos eventos sidebar -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Próximos Eventos</div>
+            </div>
+            <div id="dash-upcoming" style="display:flex;flex-direction:column;gap:10px">
+              <div class="empty-state" style="padding:20px"><p>Sin eventos próximos</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== CALENDAR ===================== -->
+      <div id="module-calendar" class="content-area hidden">
+        <div class="card">
+          <div class="calendar-header">
+            <div class="flex items-center gap-3">
+              <div class="calendar-nav">
+                <button class="btn btn-secondary btn-icon" onclick="calPrev()"><i class="ti ti-chevron-left"></i></button>
+                <button class="btn btn-secondary btn-icon" onclick="calNext()"><i class="ti ti-chevron-right"></i></button>
+              </div>
+              <div class="calendar-month" id="cal-title">Junio 2026</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="showModal('modal-new-event')">
+              <i class="ti ti-plus"></i> Nuevo Evento
+            </button>
+          </div>
+
+          <div class="calendar-grid" id="cal-grid">
+            <!-- Days headers -->
+            <div class="calendar-day-header">Lun</div>
+            <div class="calendar-day-header">Mar</div>
+            <div class="calendar-day-header">Mié</div>
+            <div class="calendar-day-header">Jue</div>
+            <div class="calendar-day-header">Vie</div>
+            <div class="calendar-day-header">Sáb</div>
+            <div class="calendar-day-header">Dom</div>
+          </div>
+        </div>
+
+        <!-- Event detail card -->
+        <div id="cal-event-detail" class="card hidden" style="margin-top:20px">
+          <div class="card-header">
+            <div class="card-title">Detalle del Evento</div>
+            <button class="btn btn-ghost btn-icon" onclick="document.getElementById('cal-event-detail').classList.add('hidden')">
+              <i class="ti ti-x"></i>
+            </button>
+          </div>
+          <div id="cal-event-content"></div>
+        </div>
+      </div>
+
+      <!-- ===================== CLIENTS ===================== -->
+      <div id="module-clients" class="content-area hidden">
+        <div class="search-bar">
+          <div class="search-input-wrap">
+            <i class="ti ti-search"></i>
+            <input type="text" class="form-control" placeholder="Buscar cliente..." id="client-search" oninput="filterClients()" />
+          </div>
+          <button class="btn btn-primary" onclick="showModal('modal-new-client')">
+            <i class="ti ti-user-plus"></i>   Nuevo Cliente
+          </button>
+        </div>
+        <div id="clients-list" class="client-list">
+          <div class="empty-state"><div class="empty-state-icon"><i class="ti ti-users"></i></div><p>Cargando clientes...</p></div>
+        </div>
+      </div>
+
+      <!-- ===================== EVENTS ===================== -->
+      <div id="module-events" class="content-area hidden">
+        <div class="search-bar">
+          <div class="search-input-wrap">
+            <i class="ti ti-search"></i>
+            <input type="text" class="form-control" placeholder="Buscar evento..." id="event-search" oninput="filterEvents()" />
+          </div>
+          <select class="form-control" id="event-filter-status" style="width:160px" onchange="filterEvents()">
+            <option value="">Todos los estados</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="Confirmado">Confirmado</option>
+            <option value="Completado">Completado</option>
+            <option value="Cancelado">Cancelado</option>
+          </select>
+          <button class="btn btn-primary" onclick="showModal('modal-new-event')">
+            <i class="ti ti-plus"></i> Crear Evento
+          </button>
+        </div>
+        <div id="events-table-wrap" class="card" style="padding:0">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Evento</th>
+                  <th>Cliente</th>
+                  <th>Fecha</th>
+                  <th>Tipo</th>
+                  <th>Invitados</th>
+                  <th>Estado</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="events-tbody">
+                <tr><td colspan="8"><div class="empty-state"><p>Cargando eventos...</p></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== PROVIDERS ===================== -->
+      <div id="module-providers" class="content-area hidden">
+        <div class="search-bar">
+          <div class="search-input-wrap">
+            <i class="ti ti-search"></i>
+            <input type="text" class="form-control" placeholder="Buscar proveedor..." id="prov-search" oninput="filterProviders()" />
+          </div>
+          <select class="form-control" id="prov-filter-type" style="width:190px" onchange="filterProviders()">
+            <option value="">Todos los tipos</option>
+            <option value="Catering">Catering</option>
+            <option value="Audio y Video">Audio y Video</option>
+            <option value="Decoración">Decoración</option>
+            <option value="Fotografía">Fotografía</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Seguridad">Seguridad</option>
+            <option value="Entretenimiento">Entretenimiento</option>
+          </select>
+          <button class="btn btn-primary" onclick="showModal('modal-new-provider')">
+            <i class="ti ti-plus"></i> Nuevo Proveedor
+          </button>
+        </div>
+        <div class="card" style="padding:0">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Empresa</th>
+                  <th>Tipo de Servicio</th>
+                  <th>Teléfono</th>
+                  <th>Correo</th>
+                  <th>Costo Base</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="providers-tbody">
+                <tr><td colspan="6"><div class="empty-state"><p>Cargando proveedores...</p></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  MODALS                                                       -->
+<!-- ============================================================ -->
+
+<!-- MODAL: New Client -->
+<div id="modal-new-client" class="modal-overlay">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Registrar Cliente</div>
+        <div class="modal-subtitle">Agrega un nuevo cliente al sistema</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-new-client')"><i class="ti ti-x"></i></button>
+    </div>
+
+    <div class="form-group">
+      <label>Nombre completo / Empresa *</label>
+      <input type="text" class="form-control" id="c-nombre" placeholder="Ej. Banco Nacional S.A." required />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>RUC / CI *</label>
+        <input type="text" class="form-control" id="c-ruc" placeholder="80012345-1" required />
+      </div>
+      <div class="form-group">
+        <label>Teléfono</label>
+        <input type="text" class="form-control" id="c-tel" placeholder="0981 000 000" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Correo electrónico *</label>
+      <input type="email" class="form-control" id="c-email" placeholder="contacto@empresa.com" required />
+    </div>
+    <div class="form-group">
+      <label>Dirección</label>
+      <input type="text" class="form-control" id="c-dir" placeholder="Av. España 123, Asunción" />
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-new-client')">Cancelar</button>
+      <button class="btn btn-primary" onclick="createClient()">
+        <i class="ti ti-check"></i> Guardar Cliente
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: New Event -->
+<div id="modal-new-event" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Crear Evento</div>
+        <div class="modal-subtitle">Completa los datos y selecciona proveedores para calcular el presupuesto</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-new-event')"><i class="ti ti-x"></i></button>
+    </div>
+
+    <!-- Step indicators -->
+    <div style="display:flex;gap:6px;margin-bottom:24px">
+      <div id="step-dot-1" style="flex:1;height:4px;border-radius:2px;background:var(--color-accent)"></div>
+      <div id="step-dot-2" style="flex:1;height:4px;border-radius:2px;background:var(--color-border)"></div>
+      <div id="step-dot-3" style="flex:1;height:4px;border-radius:2px;background:var(--color-border)"></div>
+    </div>
+
+    <!-- STEP 1: Event info -->
+    <div id="event-step-1">
+      <div class="form-section-title">Información del Evento</div>
+      <div class="form-group">
+        <label>Título del evento *</label>
+        <input type="text" class="form-control" id="e-titulo" placeholder="Ej. Convención Anual de Ventas 2026" required />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Cliente *</label>
+          <select class="form-control" id="e-cliente">
+            <option value="">— Selecciona cliente —</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tipo de Evento</label>
+          <select class="form-control" id="e-tipo">
+            <option value="">— Tipo —</option>
+            <option>Conferencia</option>
+            <option>Convención</option>
+            <option>Gala / Cena</option>
+            <option>Lanzamiento de Producto</option>
+            <option>Team Building</option>
+            <option>Capacitación</option>
+            <option>Reunión Ejecutiva</option>
+            <option>Otro</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Fecha del evento *</label>
+          <input type="date" class="form-control" id="e-fecha" required />
+        </div>
+        <div class="form-group">
+          <label>Cantidad de invitados</label>
+          <input type="number" class="form-control" id="e-invitados" placeholder="100" min="1" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Lugar / Venue</label>
+        <input type="text" class="form-control" id="e-lugar" placeholder="Ej. Hotel Sheraton Salón A, Asunción" />
+      </div>
+      <div class="modal-footer" style="border:none;margin-top:16px;padding:0">
+        <button class="btn btn-secondary" onclick="closeModal('modal-new-event')">Cancelar</button>
+        <button class="btn btn-primary" onclick="eventStep2()">Siguiente <i class="ti ti-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Providers selection -->
+    <div id="event-step-2" class="hidden">
+      <div class="form-section-title">Seleccionar Proveedores</div>
+      <div class="alert alert-info">
+        <i class="ti ti-info-circle"></i>
+        <span>Selecciona los proveedores para este evento. Puedes ajustar el costo acordado con cada uno.</span>
+      </div>
+      <div id="providers-select-grid" class="provider-grid"></div>
+
+      <!-- Selected providers with cost fields -->
+      <div id="selected-providers-section" class="hidden" style="margin-top:20px">
+        <div class="form-section-title">Costos Acordados</div>
+        <div id="cost-inputs"></div>
+      </div>
+
+      <div class="modal-footer" style="border:none;margin-top:16px;padding:0">
+        <button class="btn btn-secondary" onclick="eventStep1()"><i class="ti ti-arrow-left"></i> Atrás</button>
+        <button class="btn btn-primary" onclick="eventStep3()">Ver Presupuesto <i class="ti ti-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Budget summary -->
+    <div id="event-step-3" class="hidden">
+      <div class="form-section-title">Resumen del Presupuesto</div>
+      <div id="budget-summary"></div>
+      <div class="modal-footer" style="border:none;margin-top:16px;padding:0">
+        <button class="btn btn-secondary" onclick="eventStep2Back()"><i class="ti ti-arrow-left"></i> Atrás</button>
+        
+        <button class="btn btn-success" onclick="guardarEvento()">
+          <i class="ti ti-check"></i> Confirmar y Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: New Provider -->
+<div id="modal-new-provider" class="modal-overlay">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Registrar Proveedor</div>
+        <div class="modal-subtitle">Agrega un proveedor de servicios</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-new-provider')"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="form-group">
+      <label>Nombre de la empresa *</label>
+      <input type="text" class="form-control" id="p-nombre" placeholder="Ej. Catering Gourmet S.A." required />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Tipo de servicio *</label>
+        <select class="form-control" id="p-tipo" required>
+          <option value="">— Tipo —</option>
+          <option>Catering</option>
+          <option>Audio y Video</option>
+          <option>Decoración</option>
+          <option>Fotografía</option>
+          <option>Transporte</option>
+          <option>Seguridad</option>
+          <option>Entretenimiento</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Costo base (Gs.)</label>
+        <input type="number" class="form-control" id="p-costo" placeholder="5000000" min="0" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Teléfono</label>
+        <input type="text" class="form-control" id="p-tel" placeholder="021 000 000" />
+      </div>
+      <div class="form-group">
+        <label>Correo</label>
+        <input type="email" class="form-control" id="p-email" placeholder="info@empresa.com" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-new-provider')">Cancelar</button>
+      <button class="btn btn-primary" onclick="createProvider()">
+        <i class="ti ti-check"></i> Guardar Proveedor
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Event Detail -->
+<div id="modal-event-detail" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="detail-event-title">Detalle del Evento</div>
+        <div id="detail-event-badge" style="margin-top:6px"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-event-detail')"><i class="ti ti-x"></i></button>
+    </div>
+    <div id="modal-event-content"></div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<!-- SCRIPTS -->
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
+
